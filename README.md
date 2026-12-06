@@ -1,60 +1,81 @@
-# PROJECT WEB II
+# Aplikasi Penggajian Karyawan — PayFlow
 
-## Sistem Informasi Kasir Minimarket dan Penggajian Karyawan
+# PayFlow 
+PayFlow adalah aplikasi penggajian karyawan berbasis web yang dibuat sebagai bagian dari project Project Web II. Aplikasi ini menggunakan PHP dan MySQL untuk mengelola data karyawan serta mencatat proses pembayaran gaji.
 
-Repository ini merupakan project tugas **Project Web II** yang berisi dua aplikasi berbasis web menggunakan PHP dan MySQL. Kedua aplikasi dibuat untuk menerapkan pengelolaan data, pemrosesan transaksi, dan penggunaan basis data.
+# Fitur
+•	Dashboard ringkasan jumlah karyawan.
+•	Ringkasan total penggajian dan transaksi pada bulan berjalan.
+•	Menambahkan data karyawan.
+•	Menampilkan daftar karyawan.
+•	Mencari karyawan melalui fitur pencarian.
+•	Menghapus data karyawan.
+•	Mencatat penggajian berdasarkan karyawan dan periode.
+•	Menghitung gaji bersih dari gaji pokok, tunjangan, dan potongan.
+•	Mencegah pencatatan gaji ganda untuk karyawan pada periode yang sama.
+•	Menampilkan riwayat penggajian.
 
-**Pembuat:** Florentina Lubis
-**NIM:** 253303621213
-**Mata Kuliah:** Project Web II  
-**Repository:** https://github.com/florentinalubis/Project-Web-II
+# Teknologi
+•	PHP
+•	MySQL / MariaDB
+•	HTML
+•	CSS
+•	JavaScript
+•	XAMPP
 
-## Struktur Branch
+# Struktur Folder
+penggajian/
+├── database.sql
+├── hapus_karyawan.php
+├── index.php
+├── koneksi.php
+├── proses_gaji.php
+├── style.css
+└── tambah_karyawan.php
 
-Repository ini dipisahkan menjadi tiga branch agar dokumentasi dan pengembangan setiap bagian lebih teratur.
+# Persyaratan
 
-| Branch | Isi |
-|---|---|
-| `main` | Dokumentasi utama project ini |
-| `kasir_minimarket` | Source code aplikasi Kasir Minimarket |
-| `penggajian` | Source code aplikasi Penggajian Karyawan |
+•	XAMPP (Apache dan MySQL aktif)
+•	PHP dengan ekstensi MySQLi
+•	MySQL atau MariaDB
+•	Browser web
 
-## Gambaran Project
+# Cara Menjalankan
+1.	Clone repository:
+git clone https://github.com/florentinalubis/Project-Web-II.git
+2.	Masuk ke folder project:
+cd Project-Web-II
+3.	Pindah ke branch penggajian:
+git switch penggajian
+4.	Pastikan folder penggajian berada di dalam direktori htdocs XAMPP.
+5.	Jalankan Apache dan MySQL melalui XAMPP Control Panel.
+6.	Buka phpMyAdmin melalui http://localhost/phpmyadmin.
+7.	Import file penggajian/database.sql untuk membuat database dan tabel yang diperlukan.
+8.	Buka aplikasi melalui browser:
+http://localhost/Project-Web-II/penggajian/
 
-### 1. Kasir Minimarket
+# Database
+File database.sql membuat database db_penggajian beserta tabel:
+• karyawan: menyimpan nomor induk, nama, jabatan, gaji pokok, dan tunjangan.
+• penggajian: menyimpan tanggal, periode, gaji pokok, tunjangan, potongan, dan gaji bersih.
+File SQL juga menyediakan beberapa data contoh karyawan.
 
-Aplikasi untuk mengelola data barang dan transaksi penjualan. Fitur yang tersedia meliputi daftar barang, penambahan barang, validasi stok, pencatatan transaksi, perhitungan total pembayaran dan kembalian, serta pengurangan stok setelah transaksi berhasil.
+# Rumus Perhitungan Gaji
+Gaji Bersih = Gaji Pokok + Tunjangan - Potongan
+Sistem memvalidasi data penggajian dan memastikan satu karyawan tidak menerima pencatatan gaji lebih dari satu kali pada periode yang sama.
 
-[Lihat branch kasir_minimarket](https://github.com/florentinalubis/Project-Web-II/tree/kasir_minimarket)
+# Konfigurasi Database
 
-### 2. Penggajian Karyawan
+Pengaturan koneksi terdapat pada file koneksi.php. Konfigurasi bawaan menggunakan:
+Host: localhost
+Username: root
+Password: kosong (default XAMPP)
+Database: db_penggajian
+Sesuaikan jika konfigurasi MySQL lokal berbeda.
 
-Aplikasi PayFlow untuk mengelola data karyawan dan proses penggajian. Fitur yang tersedia meliputi dashboard ringkasan, tambah dan hapus karyawan, pencatatan penggajian, perhitungan gaji bersih, serta riwayat penggajian.
+# Pengembang
 
-[Lihat branch penggajian](https://github.com/florentinalubis/Project-Web-II/tree/penggajian)
-
-## Teknologi
-
-- PHP
-- MySQL / MariaDB
-- HTML
-- CSS
-- JavaScript
-
-## Persyaratan Menjalankan Aplikasi
-
-- XAMPP atau lingkungan server lokal sejenis
-- PHP
-- MySQL atau MariaDB
-- Browser web
-
-Petunjuk instalasi, konfigurasi database, dan penggunaan tersedia pada README di masing-masing branch aplikasi.
-
-## Tujuan Project
-
-Project ini dibuat sebagai penerapan materi Project Web II, khususnya pengembangan aplikasi web dinamis, pengolahan data menggunakan PHP, koneksi database MySQL, serta penerapan proses bisnis sederhana.
-
----
-**Catatan:** Branch `main` sengaja dipertahankan hanya untuk dokumentasi utama. Source code masing-masing aplikasi berada pada branch terpisah.
-
-"# Project-Web-II" 
+Nama: Florentina Lubis
+NIM: 253303621213
+Mata Kuliah: Project Web II
+Repository: https://github.com/florentinalubis/Project-Web-II
